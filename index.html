@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Turn literally anything into a shrimp. Open a photo, make a shrimp, save a PNG. Your photo stays in your browser." />
+    <title>Shrimpify! | Professional Shrimp Software</title>
+    <link rel="icon" href="/favicon.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/app.js"></script>
+  </head>
+  <body>
+    <nav id="desktop" aria-label="Desktop">
+      <button data-action="pc"><img src="/pc.png" alt="" />My Computer</button>
+      <button data-action="files"><img src="/shrimps.png" alt="" />My Shrimps</button>
+      <button data-action="music"><img src="/music.png" alt="" /><span id="song">shrimp.mp3</span></button>
+      <button data-action="read"><img src="/read.png" alt="" />README.txt</button>
+      <button data-action="bin"><img src="/bin.png" alt="" />Recycle Bin</button>
+    </nav>
+    <main>
+      <header>
+        <div class="brand">
+          <img class="prawn" src="/prawn.png" alt="" />
+          <h1><img src="/logo.png" alt="Shrimpify!" /></h1>
+          <img class="prawn" src="/prawn.png" alt="" />
+        </div>
+        <div class="tagline">Turn literally anything into a shrimp.</div>
+      </header>
+      <section id="editor" class="window" aria-label="Shrimpify editor">
+        <div class="titlebar" id="handle">
+          <img src="/favicon.png" alt="" />Shrimpify.exe
+          <div class="controls">
+            <button data-action="min" aria-label="Minimize"><i class="min"></i></button>
+            <button data-action="max" aria-label="Maximize"><i class="max"></i></button>
+            <button data-action="close" aria-label="Close">×</button>
+          </div>
+        </div>
+        <nav id="menus" aria-label="Editor"></nav>
+        <div class="work">
+          <div class="panes">
+            <div class="frame inset">
+              <canvas
+                width="800"
+                height="660"
+                id="before"
+                aria-label="Original image. Drag to position, scroll to zoom, or use the arrow and plus and minus keys."
+                tabindex="0"
+              ></canvas>
+              <strong>BEFORE</strong>
+            </div>
+            <img src="/arrow.png" alt="" class="arrow pixel" />
+            <div class="frame inset tiles">
+              <canvas width="800" height="660" id="after" aria-label="Your shrimp"></canvas>
+              <strong>AFTER</strong>
+            </div>
+          </div>
+          <div class="actions">
+            <button data-action="open"><img class="pixel" src="/folder.png" alt="" />Open Image</button>
+            <button id="go" data-action="go">
+              <img src="/zap.png" class="pixel" alt="" />SHRIMPIFY!<img src="/zap.png" class="pixel" alt="" />
+            </button>
+            <button data-action="save"><img class="pixel" src="/save.png" alt="" />Save Image</button>
+          </div>
+        </div>
+        <div class="status">
+          <span role="status" id="message">Ready</span>
+          <div id="power">
+            <span id="percent">100% Shrimp</span
+            ><meter id="meter" min="0" max="100" value="100" aria-label="Shrimp progress"></meter>
+          </div>
+          <i class="grip"></i>
+        </div>
+      </section>
+      <footer>
+        <button class="badge" data-action="read">
+          <img src="/pc.png" alt="" />BEST VIEWED<br />800 × 600
+        </button>
+        <div id="counter" aria-label="Local shrimp counter" title="Shrimp produced on this device"></div>
+        <button class="badge" data-action="about">
+          <img src="/favicon.png" alt="" />SHRIMP<br /><b>POWERED</b>
+        </button>
+      </footer>
+    </main>
+    <aside id="buddy">
+      <div class="bubble">
+        <button data-action="hide" aria-label="Dismiss assistant">×</button
+        ><span id="tip" aria-live="polite">It looks like you're trying to make a shrimp. Need help?</span>
+      </div>
+      <button id="pal" data-action="tip" aria-label="Get a tip from the shrimp">
+        <img src="/pal.png" alt="" /><i></i><i></i>
+      </button>
+    </aside>
+    <div id="taskbar">
+      <button id="start" data-action="start" aria-expanded="false">
+        <img src="/favicon.png" alt="" />Start
+      </button>
+      <div class="separator"></div>
+      <button id="task" data-action="task" aria-pressed="true">
+        <img src="/favicon.png" alt="" />Shrimpify.exe
+      </button>
+      <div class="tray inset">
+        <button data-action="music" aria-label="Play or pause shrimp music" aria-pressed="false">
+          <img class="pixel" src="/sound.png" alt="" /></button
+        ><time></time>
+      </div>
+      <nav id="programs" class="popup" aria-label="Start" hidden></nav>
+    </div>
+    <dialog id="dialog" class="window">
+      <div class="titlebar">
+        <img src="/favicon.png" alt="" /><span id="subject"></span
+        ><button data-action="ok" aria-label="Close dialog">×</button>
+      </div>
+      <div id="content"></div>
+      <button data-action="ok" autofocus>OK</button>
+    </dialog>
+    <input type="file" id="upload" accept="image/*" hidden />
+  </body>
+</html>
